@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmi-fuse"
+version = "1.0.0"
+description = "Counterfactual Message Intervention for Infrared and Visible Image Fusion (CMI-Fuse)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = [
+  "numpy>=1.23",
+  "Pillow>=9.0",
+  "torch>=2.0",
+]
+
+[project.scripts]
+cmi-fuse-train-backbone = "cmi_fuse.backbone_training:main"
+cmi-fuse-train-policy = "cmi_fuse.policy_training:main"
+cmi-fuse-infer = "cmi_fuse.inference:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
